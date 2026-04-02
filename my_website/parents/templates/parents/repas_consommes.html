@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suivi Nutritionnel - Cantine Scolaire</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Poppins', 'sans-serif'] },
+          colors: {
+            primary: '#8b5cf6',
+            'primary-hover': '#7c3aed',
+            accent: '#e9d5ff',
+            success: '#10b981',
+            danger: '#ef4444'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-br from-gray-50 to-accent min-h-screen text-gray-800">
+
+  <!-- Navbar -->
+  <header class="bg-white/80 backdrop-blur-md shadow-lg sticky top-0 z-50">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between">
+      <div class="flex items-center space-x-6">
+        <div class="bg-primary/10 p-3 rounded-xl">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 3c1.918 0 3.52 1.35 3.91 3.151a4 4 0 0 1 2.09 7.723l0 7.126h-12v-7.126a4 4 0 1 1 2.092 -7.723a4 4 0 0 1 3.908 -3.151z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6.161 17.009l11.839 -.009" />
+          </svg>
+        </div>
+        <h1 class="text-3xl font-bold text-primary">Cantine Scolaire</h1>
+      </div>
+
+      <div class="flex items-center space-x-6">
+        <div class="text-right">
+          <p class="text-sm text-gray-600">Bienvenue,</p>
+          <p class="font-semibold text-primary">{{ parent.prenom }} {{ parent.nom }}</p>
+        </div>
+        <div class="flex space-x-4">
+          <a href="{% url 'parent_home' %}" class="bg-primary text-white px-6 py-3 rounded-xl font-semibold hover:bg-primary-hover transition shadow-lg">
+            Accueil
+          </a>
+          <form method="post" action="{% url 'logout' %}" class="inline">
+            {% csrf_token %}
+            <button type="submit" class="bg-red-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-red-700 transition shadow-lg">
+              Déconnexion
+            </button>
+          </form>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/70 border border-gray-200">
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+          <span class="text-sm font-semibold text-gray-700">Suivi Nutritionnel</span>
+        </div>
+        <h2 class="mt-3 text-4xl md:text-5xl font-extrabold
+           bg-gradient-to-r from-primary to-primary-hover
+           bg-clip-text text-transparent">
+           Repas consommés & apports
+        </h2>
+        <p class="mt-2 text-lg text-gray-600 max-w-2xl">
+          Suivez les valeurs nutritionnelles des repas de vos enfants.
+        </p>
+      </div>
+
+      <div class="flex gap-3">
+        <button id="expandAllBtn" type="button"
+                class="bg-white/80 border border-gray-200 px-5 py-3 rounded-xl font-semibold text-gray-800 hover:bg-white transition shadow">
+          Tout développer
+        </button>
+        <button id="collapseAllBtn" type="button"
+                class="bg-white/80 border border-gray-200 px-5 py-3 rounded-xl font-semibold text-gray-800 hover:bg-white transition shadow">
+          Tout réduire
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+    <div class="flex justify-center">
+      <div class="relative w-full max-w-3xl">
+        <input type="text" id="searchInput" placeholder="Rechercher par nom d'élève ou date..."
+               class="w-full px-8 py-5 pl-16 text-lg border-2 border-gray-200 rounded-2xl bg-white/70 backdrop-blur-sm
+                      focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300 shadow-lg">
+        <svg class="absolute left-6 top-1/2 transform -translate-y-1/2 w-7 h-7 text-gray-400"
+             fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    {% if commandes %}
+      <div class="space-y-6" id="commandesContainer">
+        {% for cmd in commandes %}
+          <article class="commande-item bg-white/80 backdrop-blur-md border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
+            <!-- Compact header -->
+            <button type="button"
+                    class="commande-toggle w-full text-left p-5 md:p-6 hover:bg-gray-50 transition focus:outline-none">
+              <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                <div class="min-w-0">
+                  <h3 class="text-2xl md:text-3xl font-extrabold text-gray-900 truncate">
+                    {{ cmd.eleve.prenom }} {{ cmd.eleve.nom }}
+                  </h3>
+                  <p class="mt-1 text-gray-600 flex flex-wrap items-center gap-x-2">
+                    <span class="inline-flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-primary"></span>
+                      {{ cmd.date_commande|date:"l d F Y" }}
+                    </span>
+                    {% if cmd.heure_commande %}
+                      <span class="text-gray-400">•</span>
+                      <span>{{ cmd.heure_commande|time:"H:i" }}</span>
+                    {% endif %}
+                  </p>
+
+                  <div class="mt-3 flex flex-wrap gap-2">
+                    <span class="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-bold">
+                      {{ cmd.commanderepas_set.all|length }} repas
+                    </span>
+                    <span class="px-3 py-1.5 rounded-full bg-gray-100 text-gray-700 text-sm font-semibold">
+                      détails nutritionnels
+                    </span>
+                  </div>
+                </div>
+
+                <div class="text-left md:text-right">
+                  <p class="text-sm text-gray-500 font-semibold">Total</p>
+                  <p class="text-2xl md:text-3xl font-extrabold text-gray-900">
+                    {{ cmd.total_price|floatformat:2 }} <span class="text-lg font-bold text-gray-600">MAD</span>
+                  </p>
+                  <div class="mt-2 inline-flex items-center gap-2 text-primary font-semibold">
+                    <span class="text-sm">Afficher</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </button>
+
+            <!-- Body -->
+            <div class="commande-body hidden border-t border-gray-200 bg-white">
+              <div class="p-5 md:p-6">
+                <p class="text-lg md:text-xl font-bold text-gray-900 mb-5">
+                  Détails des repas consommés
+                </p>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {% for cr in cmd.commanderepas_set.all %}
+                    <div class="border border-gray-200 rounded-2xl p-5 hover:shadow-md transition bg-white">
+                      <div class="flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                          <h4 class="text-lg font-extrabold text-gray-900 truncate">
+                            {{ cr.repas.nutrition.nom_repas }}
+                          </h4>
+                          <p class="text-sm text-gray-500 mt-1">Quantité consommée</p>
+                        </div>
+                        <span class="shrink-0 px-3 py-1.5 rounded-full bg-primary/10 text-primary font-extrabold">
+                          x{{ cr.quantite }}
+                        </span>
+                      </div>
+
+                      <div class="mt-4 space-y-3 text-sm">
+                        <div class="flex items-center justify-between">
+                          <span class="text-gray-600 font-semibold">🔥 Calories</span>
+                          <span class="font-extrabold text-gray-900">{{ cr.repas.nutrition.calories|default:"?" }} kcal</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                          <span class="text-gray-600 font-semibold">🥚 Protéines</span>
+                          <span class="font-extrabold text-success">{{ cr.repas.nutrition.proteines|default:"?" }} g</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                          <span class="text-gray-600 font-semibold">🍞 Glucides</span>
+                          <span class="font-extrabold text-gray-900">{{ cr.repas.nutrition.glucides|default:"?" }} g</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                          <span class="text-gray-600 font-semibold">🧈 Lipides</span>
+                          <span class="font-extrabold text-gray-900">{{ cr.repas.nutrition.lipides|default:"?" }} g</span>
+                        </div>
+                      </div>
+
+                      {% if cr.repas.nutrition.allergenes %}
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                          <span class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-danger/10 text-danger text-xs font-extrabold border border-danger/10">
+                            ⚠ Allergènes : {{ cr.repas.nutrition.allergenes }}
+                          </span>
+                        </div>
+                      {% endif %}
+
+                      <div class="mt-4 pt-4 border-t border-dashed border-gray-200 flex items-end justify-between">
+                        <div>
+                          <p class="text-xs text-gray-500 font-semibold">Prix</p>
+                          <p class="text-lg font-extrabold text-gray-900">{{ cr.repas.prix|floatformat:2 }} MAD</p>
+                        </div>
+                        <span class="px-3 py-1.5 rounded-full bg-gray-100 text-gray-700 text-xs font-bold">
+                          OK
+                        </span>
+                      </div>
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="text-center py-24 bg-white/80 backdrop-blur-md border border-gray-200 rounded-3xl shadow-sm">
+        <div class="mb-6">
+          <span class="text-7xl">🥗</span>
+        </div>
+        <h3 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">
+          Aucun repas enregistré pour le moment
+        </h3>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          Dès que votre enfant commencera à commander des repas à la cantine,
+          vous retrouverez ici les détails nutritionnels jour après jour.
+        </p>
+        <div class="mt-8">
+          <a href="{% url 'parents:home' %}"
+             class="inline-flex items-center bg-primary text-white px-8 py-4 rounded-2xl text-lg font-extrabold hover:bg-primary-hover transition shadow-lg">
+            Retour à l'accueil
+          </a>
+        </div>
+      </div>
+    {% endif %}
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900/50 backdrop-blur-md text-gray-300 py-12 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-lg">© 2025 Cantine Scolaire - Espace Parents</p>
+      <p class="mt-4 text-gray-500">Système sécurisé et dédié aux familles</p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    // Toggle each order
+    document.querySelectorAll('.commande-item').forEach(item => {
+      const btn = item.querySelector('.commande-toggle');
+      const body = item.querySelector('.commande-body');
+      if (!btn || !body) return;
+      btn.addEventListener('click', () => body.classList.toggle('hidden'));
+    });
+
+    // Expand / collapse all
+    document.getElementById('expandAllBtn')?.addEventListener('click', () => {
+      document.querySelectorAll('.commande-body').forEach(b => b.classList.remove('hidden'));
+    });
+    document.getElementById('collapseAllBtn')?.addEventListener('click', () => {
+      document.querySelectorAll('.commande-body').forEach(b => b.classList.add('hidden'));
+    });
+
+    // Search filter
+    document.getElementById('searchInput')?.addEventListener('input', function(e) {
+      const term = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('.commande-item').forEach(item => {
+        const headerText = item.querySelector('.commande-toggle')?.innerText?.toLowerCase() || '';
+        item.style.display = headerText.includes(term) ? '' : 'none';
+      });
+    });
+  </script>
+
+</body>
+</html>

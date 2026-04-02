@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cantine Scolaire - {{ page_title }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                    colors: {
+                        primary: '#8b5cf6',
+                        'primary-hover': '#7c3aed',
+                        accent: '#e9d5ff',
+                        success: '#10b981'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-accent min-h-screen text-gray-800 flex">
+
+    <!-- SIDEBAR -->
+    <aside class="hidden lg:flex lg:flex-col w-80 bg-white/90 backdrop-blur-lg border-r border-white/40 shadow-xl h-screen sticky top-0 overflow-y-auto">
+        <div class="p-6 border-b border-gray-100/70">
+            <div class="flex items-center space-x-4">
+                <div class="bg-primary/10 p-3 rounded-xl">
+                    <svg class="h-8 w-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3c1.918 0 3.52 1.35 3.91 3.151a4 4 0 0 1 2.09 7.723l0 7.126h-12v-7.126a4 4 0 1 1 2.092 -7.723a4 4 0 0 1 3.908 -3.151z" />
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-primary whitespace-nowrap">Cantine Scolaire</h2>
+            </div>
+        </div>
+
+        <nav class="flex-1 px-4 py-6 space-y-2">
+            <a href="{% url 'home' %}" class="flex items-center px-4 py-3 text-gray-700 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                Accueil
+            </a>
+            <a href="{% url 'repas_list' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4z" />
+                </svg>
+                Repas
+            </a>
+            <a href="{% url 'menus' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2" />
+                </svg>
+                Menus
+            </a>
+            <a href="{% url 'liste_eleves' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                Élèves
+            </a>
+            <a href="{% url 'liste_commandes' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                Commandes
+            </a>
+            <a href="{% url 'top_plats' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+                Top Plats (CA)
+            </a>
+            <a href="{% url 'finance_dashboard' %}" class="flex items-center px-4 py-3 bg-primary/10 text-primary rounded-xl transition font-medium">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2z" />
+                </svg>
+                Finance
+            </a>
+            <a href="{% url 'historique_actions' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Historique
+            </a>
+        </nav>
+
+        <div class="p-6 border-t border-gray-100/70 mt-auto space-y-3">
+            <a href="{% url 'admin:index' %}" class="w-full inline-flex items-center justify-center bg-primary text-white px-8 py-3 rounded-xl font-semibold hover:bg-primary-hover transition shadow-lg">
+                Administration
+            </a>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="w-full flex items-center justify-center gap-3 bg-red-50 hover:bg-red-100 text-red-700 px-4 py-3 rounded-xl transition font-medium">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    Déconnexion
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT (navbar removed, rest unchanged) -->
+    <main class="flex-1 flex flex-col overflow-y-auto">
+        <div class="ml-0 lg:ml-70 transition-all duration-300 flex-1">
+
+            <!-- Form -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="text-center mb-20">
+                    <div class="w-24 h-24 bg-success/10 rounded-3xl flex items-center justify-center mx-auto mb-8">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h2 class="text-5xl font-extrabold bg-gradient-to-r from-primary to-success bg-clip-text text-transparent mb-4">
+                        {{ page_title }}
+                    </h2>
+                    <p class="text-xl text-gray-600">Remplissez les informations ci-dessous</p>
+                </div>
+
+                <div class="max-w-3xl mx-auto bg-white/70 backdrop-blur-xl rounded-3xl shadow-2xl p-12">
+                    <form method="post" class="space-y-8">
+                        {% csrf_token %}
+
+                        <!-- Parent : custom autocomplete (only name) -->
+                        <div class="relative">
+                            <label class="block text-lg font-semibold text-gray-800 mb-3">
+                                Parent <span class="text-red-600">*</span>
+                            </label>
+                            <input type="text" id="parent-search" placeholder="Tapez le nom du parent..." required
+                                   class="w-full px-6 py-4 text-lg border-2 border-gray-200 rounded-2xl bg-white/70 focus:outline-none focus:border-primary">
+                            <input type="hidden" name="parent" id="parent-id">
+
+                            <!-- Suggestions dropdown -->
+                            <div class="suggestions absolute z-50 w-full mt-1 bg-white/90 backdrop-blur-sm border-2 border-gray-200 rounded-2xl shadow-2xl max-h-60 overflow-y-auto" style="display: none;"></div>
+                        </div>
+
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-800 mb-3">
+                                Élève <span class="text-red-600">*</span>
+                            </label>
+                            <div class="relative">
+                                <select name="eleve" id="eleve-select" required
+                                        class="w-full px-6 py-4 text-lg border-2 border-gray-200 rounded-2xl bg-white/70 focus:outline-none focus:border-primary">
+                                    <option value="">-- Sélectionnez un parent d'abord --</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Other fields (montant, mode) -->
+                        {% for field in form %}
+                            {% if field.name != 'parent' and field.name != 'eleve' %}
+                                <div>
+                                    <label class="block text-lg font-semibold text-gray-800 mb-3">
+                                        {{ field.label }}
+                                        {% if field.field.required %}<span class="text-red-600">*</span>{% endif %}
+                                    </label>
+                                    <div class="relative">
+                                        {{ field }}
+                                    </div>
+                                    {% if field.help_text %}
+                                        <p class="text-sm text-gray-500 mt-2">{{ field.help_text }}</p>
+                                    {% endif %}
+                                    {% if field.errors %}
+                                        <p class="text-red-600 text-sm mt-2">{{ field.errors }}</p>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+
+                        <div class="pt-8">
+                            <button type="submit" class="w-full bg-gradient-to-r from-primary to-primary-hover text-white py-5 rounded-2xl font-bold text-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+                                {{ submit_text }}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Footer (same improved one) -->
+        <footer class="bg-gray-900/60 backdrop-blur-md text-gray-300 py-12 border-t border-white/10 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <p class="text-lg font-semibold">© 2025 Cantine Scolaire - Tous droits réservés</p>
+                <p class="mt-3 text-gray-400">Système de gestion moderne et sécurisé</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- parent autocomplete + child loading -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const parentInput = document.getElementById('parent-search');
+            const suggestionsDiv = document.querySelector('.suggestions');
+            
+            let timeout;
+            
+            parentInput.addEventListener('input', function() {
+                clearTimeout(timeout);
+                const query = this.value.trim();
+                suggestionsDiv.innerHTML = '';
+                
+                if (query.length < 2) {
+                    suggestionsDiv.style.display = 'none';
+                    return;
+                }
+                
+                timeout = setTimeout(() => {
+                    fetch("{% url 'parent_autocomplete' %}?q=" + encodeURIComponent(query))
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.length > 0) {
+                                suggestionsDiv.innerHTML = data.map(parent => `
+                                    <div class="p-4 hover:bg-primary/10 cursor-pointer border-b border-gray-100 last:border-b-0 transition-all suggestion-item"
+                                         data-id="${parent.id}"
+                                         data-nom="${parent.prenom} ${parent.nom}">
+                                        <strong class="text-gray-900 text-lg">${parent.prenom} ${parent.nom}</strong>
+                                    </div>
+                                `).join('');
+                                suggestionsDiv.style.display = 'block';
+
+                                // Clic sur une suggestion → sélection + chargement des élèves
+                                document.querySelectorAll('.suggestion-item').forEach(item => {
+                                    item.addEventListener('click', function() {
+                                        const nom = this.dataset.nom;
+                                        const id = this.dataset.id;
+                                        document.getElementById('parent-search').value = nom;
+                                        document.getElementById('parent-id').value = id;
+                                        suggestionsDiv.style.display = 'none';
+                                        loadEleves(id);  // ← Chargement immédiat des enfants
+                                    });
+                                });
+                            } else {
+                                suggestionsDiv.innerHTML = '<div class="p-4 text-gray-500 text-center">Aucun parent trouvé</div>';
+                                suggestionsDiv.style.display = 'block';
+                            }
+                        })
+                        .catch(() => {
+                            suggestionsDiv.innerHTML = '<div class="p-4 text-red-500 text-center">Erreur de chargement</div>';
+                            suggestionsDiv.style.display = 'block';
+                        });
+                }, 300);
+            });
+            
+            // Fermer le dropdown si clic ailleurs
+            document.addEventListener('click', function(e) {
+                if (!parentInput.contains(e.target) && !suggestionsDiv.contains(e.target)) {
+                    suggestionsDiv.style.display = 'none';
+                }
+            });
+
+            // Fonction pour charger les élèves
+            function loadEleves(parentId) {
+                if (!parentId) {
+                    $("#eleve-select").html('<option value="">-- Sélectionnez un parent d\'abord --</option>');
+                    return;
+                }
+
+                $.get("{% url 'eleves_by_parent' %}", { parent_id: parentId }, function(data) {
+                    let options = '<option value="">-- Choisissez un élève --</option>';
+                    if (data.length === 0) {
+                        options += '<option value="">Aucun élève pour ce parent</option>';
+                    } else {
+                        data.forEach(function(eleve) {
+                            options += `<option value="${eleve.id}">${eleve.prenom} ${eleve.nom}</option>`;
+                        });
+                    }
+                    $("#eleve-select").html(options);
+                }).fail(function() {
+                    $("#eleve-select").html('<option value="">Erreur de chargement</option>');
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

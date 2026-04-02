@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cantine Scolaire - Historique des actions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Poppins', 'sans-serif'] },
+          colors: {
+            primary: '#8b5cf6',
+            'primary-hover': '#7c3aed',
+            accent: '#e9d5ff',
+            success: '#10b981'
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(17, 24, 39, 0.08)',
+            glow: '0 10px 30px rgba(139, 92, 246, 0.18)'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-br from-gray-50 to-accent min-h-screen text-gray-800 flex">
+
+  <!-- Sidebar (with Historique highlighted) -->
+  <aside class="hidden lg:flex lg:flex-col w-80 bg-white/90 backdrop-blur-lg border-r border-white/40 shadow-xl h-screen sticky top-0 overflow-y-auto">
+    <div class="p-6 border-b border-gray-100/70">
+      <div class="flex items-center space-x-4">
+        <div class="bg-primary/10 p-3 rounded-xl">
+          <svg class="h-8 w-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3c1.918 0 3.52 1.35 3.91 3.151a4 4 0 0 1 2.09 7.723l0 7.126h-12v-7.126a4 4 0 1 1 2.092 -7.723a4 4 0 0 1 3.908 -3.151z" />
+          </svg>
+        </div>
+        <h2 class="text-2xl font-bold text-primary whitespace-nowrap">Cantine Scolaire</h2>
+      </div>
+    </div>
+
+    <nav class="flex-1 px-4 py-6 space-y-2">
+      <a href="{% url 'home' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+        <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        Accueil
+      </a>
+      <a href="{% url 'repas_list' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+        <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4z" />
+        </svg>
+        Repas
+      </a>
+      <a href="{% url 'menus' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+        <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2" />
+        </svg>
+        Menus
+      </a>
+      <a href="{% url 'liste_eleves' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+        <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        Élèves
+      </a>
+      <a href="{% url 'liste_commandes' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+        <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        Commandes
+      </a>
+      <a href="{% url 'top_plats' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+        <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+        </svg>
+        Top Plats (CA)
+      </a>
+      <a href="{% url 'finance_dashboard' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+        <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2z" />
+        </svg>
+        Finance
+      </a>
+      <a href="{% url 'historique_actions' %}" class="flex items-center px-4 py-3 bg-primary/10 text-primary rounded-xl transition font-medium">
+        <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        Historique
+      </a>
+    </nav>
+
+    <div class="p-6 border-t border-gray-100/70 mt-auto space-y-3">
+      <a href="{% url 'admin:index' %}" class="w-full inline-flex items-center justify-center bg-primary text-white px-8 py-3 rounded-xl font-semibold hover:bg-primary-hover transition shadow-lg">
+        Administration
+      </a>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="w-full flex items-center justify-center gap-3 bg-red-50 hover:bg-red-100 text-red-700 px-4 py-3 rounded-xl transition font-medium">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          Déconnexion
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col">
+
+    <!-- Header IDENTICAL to Menus page -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="relative overflow-hidden rounded-3xl border border-white/60 bg-white/55 backdrop-blur-xl shadow-2xl">
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-primary/15 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-success/12 rounded-full blur-3xl"></div>
+
+        <div class="relative p-10 md:p-12">
+          <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+            <div class="max-w-3xl">
+              <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/70 border border-gray-200 shadow-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                <span class="text-sm font-semibold text-gray-700">Traçabilité • Détails complets</span>
+              </div>
+
+              <h2 class="mt-4 text-4xl md:text-5xl font-extrabold">
+                <span class="bg-gradient-to-r from-primary to-success bg-clip-text text-transparent">
+                  Historique des actions
+                </span>
+              </h2>
+
+              <p class="mt-3 text-lg text-gray-600">
+                Suivi précis : qui a fait quoi, quand, et exactement quels changements ont été appliqués
+              </p>
+            </div>
+          </div>
+
+          <!-- SAME SEARCH BAR as Menus page -->
+          <div class="mt-10">
+            <div class="flex justify-center">
+              <div class="relative w-full max-w-4xl">
+                <input type="text" id="searchInput" placeholder="Rechercher par utilisateur, action, date ou élément modifié..."
+                       class="w-full px-8 py-5 pl-16 text-lg border-2 border-gray-200 rounded-2xl bg-white/70 backdrop-blur-sm focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300 shadow-lg">
+                <svg class="absolute left-6 top-1/2 transform -translate-y-1/2 w-7 h-7 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Your existing table content (unchanged) -->
+      <div class="mt-10 bg-white/75 backdrop-blur-lg rounded-[2.5rem] shadow-soft border border-white/60 overflow-hidden">
+        <!-- Stats rapides -->
+        <div class="px-8 py-6 border-b border-gray-100/70 bg-gray-50/50 flex flex-col sm:flex-row justify-between items-center gap-6">
+          <div>
+            <p class="text-sm text-gray-600">Actions enregistrées</p>
+            <p class="text-3xl font-extrabold text-gray-900">{{ total_actions|default:"0" }}</p>
+          </div>
+        </div>
+
+        <!-- Tableau détaillé -->
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-100/70">
+            <thead class="bg-gray-50/70">
+              <tr>
+                <th class="px-8 py-6 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Date & Heure</th>
+                <th class="px-8 py-6 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Utilisateur</th>
+                <th class="px-8 py-6 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Action</th>
+                <th class="px-8 py-6 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Élément modifié</th>
+                <th class="px-8 py-6 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Changements</th>
+              </tr>
+            </thead>
+
+            <tbody class="divide-y divide-gray-100/60">
+              {% for entry in page_obj %}
+              <tr class="hover:bg-primary/5 transition duration-200">
+                <td class="px-8 py-6 whitespace-nowrap">
+                  <div class="font-medium text-gray-900">{{ entry.date|date:"d F Y" }}</div>
+                  <div class="text-sm text-gray-500">{{ entry.date|time:"H:i" }}</div>
+                </td>
+                <td class="px-8 py-6 whitespace-nowrap font-medium text-gray-900">
+                  {{ entry.user_display }}
+                </td>
+                <td class="px-8 py-6 whitespace-nowrap">
+                  <span class="inline-flex px-4 py-1.5 rounded-full text-xs font-semibold
+                    {% if entry.action == 'Création' %}bg-success/20 text-success border border-success/30
+                    {% elif entry.action == 'Modification' %}bg-primary/20 text-primary border border-primary/30
+                    {% elif entry.action == 'Suppression' %}bg-red-100 text-red-700 border border-red-200
+                    {% else %}bg-gray-100 text-gray-700 border border-gray-200{% endif %}">
+                    {{ entry.action }}
+                  </span>
+                </td>
+                <td class="px-8 py-6 font-medium text-gray-900">
+                  <span class="font-bold">{{ entry.object_type }}</span><br>
+                  <span class="text-gray-700">{{ entry.object_str|truncatechars:80 }}</span>
+                </td>
+                <td class="px-8 py-6 text-sm text-gray-700">
+                  {% if entry.changes %}
+                    <ul class="space-y-2">
+                      {% for change in entry.changes %}
+                        <li class="flex flex-col">
+                          <span class="font-semibold text-gray-800">{{ change.field|title }}</span>
+                          <span class="text-gray-500">
+                            {{ change.old|truncatechars:60|default:"—" }}
+                            →
+                            <span class="text-success font-medium">{{ change.new|truncatechars:60|default:"—" }}</span>
+                          </span>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  {% else %}
+                    <span class="italic text-gray-500">Aucun détail de modification</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="5" class="px-8 py-24 text-center">
+                  <div class="mx-auto w-24 h-24 rounded-3xl bg-gray-100/80 flex items-center justify-center mb-6">
+                    <svg class="h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <h3 class="text-2xl font-extrabold text-gray-800 mb-3">Aucune action enregistrée</h3>
+                  <p class="text-lg text-gray-600">Les modifications apparaîtront ici avec tous les détails</p>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        {% if is_paginated %}
+        <div class="px-8 py-6 border-t border-gray-100/70 bg-gray-50/50 flex flex-col sm:flex-row justify-between items-center gap-6">
+          <div class="text-sm text-gray-600">
+            Page {{ page_obj.number }} sur {{ paginator.num_pages }} • {{ total_actions }} actions au total
+          </div>
+          <div class="flex gap-4">
+            {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}" class="px-6 py-3 rounded-2xl bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 transition font-medium">
+              Précédent
+            </a>
+            {% endif %}
+            {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" class="px-6 py-3 rounded-2xl bg-primary text-white hover:bg-primary-hover transition font-medium shadow-glow">
+              Suivant
+            </a>
+            {% endif %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900/60 backdrop-blur-md text-gray-300 py-12 mt-auto border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p class="text-lg font-semibold">© 2025 Cantine Scolaire - Tous droits réservés</p>
+        <p class="mt-3 text-gray-400">Système de gestion moderne et sécurisé</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- FIXED SEARCH SCRIPT (shows everything when empty) -->
+  <script>
+    document.getElementById('searchInput').addEventListener('input', function(e) {
+      const searchTerm = e.target.value.trim().toLowerCase();
+      const rows = document.querySelectorAll('table tbody tr');
+
+      // Show all when input is empty
+      if (!searchTerm) {
+        rows.forEach(row => {
+          row.style.display = '';
+        });
+        return;
+      }
+
+      // Filter normally
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(searchTerm) ? '' : 'none';
+      });
+    });
+  </script>
+
+</body>
+</html>

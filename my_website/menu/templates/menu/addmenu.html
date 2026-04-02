@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cantine Scolaire - Menu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/ui-lightness/jquery-ui.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                    colors: {
+                        primary: '#8b5cf6',
+                        'primary-hover': '#7c3aed',
+                        accent: '#e9d5ff',
+                        success: '#10b981'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-accent min-h-screen text-gray-800 flex">
+
+    <!-- SIDEBAR -->
+    <aside class="hidden lg:flex lg:flex-col w-80 bg-white/90 backdrop-blur-lg border-r border-white/40 shadow-xl h-screen sticky top-0 overflow-y-auto">
+        <div class="p-6 border-b border-gray-100/70">
+            <div class="flex items-center space-x-4">
+                <div class="bg-primary/10 p-3 rounded-xl">
+                    <svg class="h-8 w-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3c1.918 0 3.52 1.35 3.91 3.151a4 4 0 0 1 2.09 7.723l0 7.126h-12v-7.126a4 4 0 1 1 2.092 -7.723a4 4 0 0 1 3.908 -3.151z" />
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-primary whitespace-nowrap">Cantine Scolaire</h2>
+            </div>
+        </div>
+
+        <nav class="flex-1 px-4 py-6 space-y-2">
+            <a href="{% url 'home' %}" class="flex items-center px-4 py-3 text-gray-700 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                Accueil
+            </a>
+            <a href="{% url 'repas_list' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4z" />
+                </svg>
+                Repas
+            </a>
+            <a href="{% url 'menus' %}" class="flex items-center px-4 py-3 bg-primary/10 text-primary rounded-xl transition font-medium">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2" />
+                </svg>
+                Menus
+            </a>
+            <a href="{% url 'liste_eleves' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                Élèves
+            </a>
+            <a href="{% url 'liste_commandes' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                Commandes
+            </a>
+            <a href="{% url 'top_plats' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+                Top Plats (CA)
+            </a>
+            <a href="{% url 'finance_dashboard' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2z" />
+                </svg>
+                Finance
+            </a>
+            <a href="{% url 'historique_actions' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Historique
+            </a>
+        </nav>
+
+        <div class="p-6 border-t border-gray-100/70 mt-auto space-y-3">
+            <a href="{% url 'admin:index' %}" class="w-full inline-flex items-center justify-center bg-primary text-white px-8 py-3 rounded-xl font-semibold hover:bg-primary-hover transition shadow-lg">
+                Administration
+            </a>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="w-full flex items-center justify-center gap-3 bg-red-50 hover:bg-red-100 text-red-700 px-4 py-3 rounded-xl transition font-medium">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    Déconnexion
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT (navbar removed, rest unchanged) -->
+    <main class="flex-1 flex flex-col overflow-y-auto">
+        <div class="ml-0 lg:ml-70 transition-all duration-300 flex-1">
+
+            <!-- Main Section -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="text-center mb-20">
+                    <div class="w-24 h-24 bg-success/10 rounded-3xl flex items-center justify-center mx-auto mb-8">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                        </svg>
+                    </div>
+                    <h2 class="text-5xl font-extrabold bg-gradient-to-r from-primary to-success bg-clip-text text-transparent mb-4">
+                        {{ is_edit|yesno:"Modifier le Menu,Créer un Nouveau Menu" }}
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-md mx-auto">
+                        Sélectionnez la date, le type de menu et les repas à inclure.
+                    </p>
+                </div>
+
+                {% if messages %}
+                    <div class="max-w-5xl mx-auto mb-10">
+                        {% for message in messages %}
+                            <div class="p-6 rounded-2xl text-center font-semibold {% if message.tags == 'error' %}bg-red-100 text-red-700 border border-red-300{% else %}bg-green-100 text-green-700 border border-green-300{% endif %}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- Form -->
+                <div class="max-w-5xl mx-auto bg-white/70 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/50 overflow-hidden">
+                    <div class="p-10 md:p-14">
+                        <form method="post">
+                            {% csrf_token %}
+
+                            <!-- Date & Type -->
+                            <div class="grid md:grid-cols-2 gap-10 mb-12">
+                                <div>
+                                    <label for="id_date_menu" class="block text-lg font-semibold text-gray-700 mb-4">Date du menu *</label>
+                                    <input type="date" id="id_date_menu" name="date_menu" required value="{{ date_menu|date:'Y-m-d' }}"
+                                           class="w-full px-6 py-5 text-lg border-2 border-gray-200 rounded-2xl bg-white/50 backdrop-blur-sm focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300 hover:border-primary/50 shadow-lg">
+                                </div>
+                                <div>
+                                    <label for="id_type_menu" class="block text-lg font-semibold text-gray-700 mb-4">Type de menu *</label>
+                                    <input type="text" id="id_type_menu" name="type_menu" placeholder="Ex: Déjeuner" required value="{{ type_menu }}"
+                                           class="w-full px-6 py-5 text-lg border-2 border-gray-200 rounded-2xl bg-white/50 backdrop-blur-sm focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300 hover:border-primary/50 shadow-lg">
+                                </div>
+                            </div>
+
+                            <!-- Meal Selection -->
+                            <div>
+                                <label for="id_repas_search" class="block text-lg font-semibold text-gray-700 mb-8">
+                                    Sélectionner les repas *
+                                </label>
+                                <input type="text" id="id_repas_search"
+                                       class="w-full px-6 py-5 text-lg border-2 border-gray-200 rounded-2xl bg-white/50 backdrop-blur-sm focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300 hover:border-primary/50 shadow-lg"
+                                       placeholder="Ex: poulet, riz, salade...">
+
+                                <div id="selected-repas"
+                                     class="mt-6 flex flex-wrap gap-3 max-h-48 overflow-y-auto"
+                                     data-preselected="{{ selected_repas_data }}">
+                                </div>
+
+                                {% if all_repas %}
+                                    <p class="text-sm text-gray-500 mt-4">Sélectionner parmi {{ all_repas.count }} repas disponibles</p>
+                                {% endif %}
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-6 mt-12 pt-10 border-t-2 border-dashed border-gray-300">
+                                <a href="{% url 'menus' %}"
+                                   class="flex-1 text-center px-10 py-5 bg-gray-200/70 text-gray-800 rounded-2xl font-semibold text-lg hover:bg-gray-300 transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                                    </svg>
+                                    Annuler
+                                </a>
+                                <button type="submit"
+                                        class="flex-1 px-10 py-5 bg-gradient-to-r from-primary to-primary-hover text-white rounded-2xl font-bold text-lg hover:from-primary-hover hover:to-purple-800 transition-all shadow-2xl hover:shadow-3xl hover:-translate-y-1 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    {{ is_edit|yesno:"Modifier le Menu,Créer le Menu" }}
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900/60 backdrop-blur-md text-gray-300 py-12 border-t border-white/10 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <p class="text-lg font-semibold">© 2025 Cantine Scolaire - Tous droits réservés</p>
+                <p class="mt-3 text-gray-400">Système de gestion moderne et sécurisé</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        $(document).ready(function() {
+            let selectedRepasIds = [];
+
+            // Load pre-selected meals
+            let preselected = [];
+            const preselectedAttr = $('#selected-repas').attr('data-preselected');
+            if (preselectedAttr && preselectedAttr.trim() !== '' && preselectedAttr !== '[]') {
+                try {
+                    preselected = JSON.parse(preselectedAttr);
+                } catch (e) {
+                    console.error('Failed to parse preselected JSON:', e);
+                }
+            }
+
+            preselected.forEach(function(repas) {
+                const idStr = repas.id.toString();
+                if (selectedRepasIds.includes(idStr)) return;
+
+                selectedRepasIds.push(idStr);
+
+                $('<input>').attr({
+                    type: 'hidden',
+                    name: 'repas',
+                    value: repas.id,
+                    'data-repas-id': repas.id
+                }).appendTo('form');
+
+                const chip = $(`
+                    <div class="inline-flex items-center bg-success/20 text-success border border-success/30 px-4 py-2 rounded-xl text-sm font-medium hover:bg-success/30 transition-all mr-2 mb-2" data-repas-id="${repas.id}">
+                        <span class="mr-2">${repas.nom}</span>
+                        <button type="button" class="text-success hover:text-red-600 focus:outline-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                `);
+                $('#selected-repas').append(chip);
+            });
+
+            $("#id_repas_search").autocomplete({
+                source: function(request, response) {
+                    $.ajax({
+                        url: "{% url 'repas_autocomplete' %}",
+                        dataType: "json",
+                        data: { term: request.term },
+                        success: function(data) {
+                            response(data.filter(item => !selectedRepasIds.includes(item.id.toString())));
+                        }
+                    });
+                },
+                minLength: 2,
+                delay: 300,
+                autoFocus: true,
+                select: function(event, ui) {
+                    const idStr = ui.item.id.toString();
+                    if (selectedRepasIds.includes(idStr)) {
+                        $(this).val('');
+                        return false;
+                    }
+
+                    selectedRepasIds.push(idStr);
+
+                    $('<input>').attr({
+                        type: 'hidden',
+                        name: 'repas',
+                        value: ui.item.id,
+                        'data-repas-id': ui.item.id
+                    }).appendTo('form');
+
+                    const chip = $(`
+                        <div class="inline-flex items-center bg-success/20 text-success border border-success/30 px-4 py-2 rounded-xl text-sm font-medium hover:bg-success/30 transition-all mr-2 mb-2" data-repas-id="${ui.item.id}">
+                            <span class="mr-2">${ui.item.label}</span>
+                            <button type="button" class="text-success hover:text-red-600 focus:outline-none">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                            </button>
+                        </div>
+                    `);
+                    $('#selected-repas').append(chip);
+
+                    $(this).val('');
+                    return false;
+                }
+            });
+
+            // Remove chip
+            $('#selected-repas').on('click', 'button', function() {
+                const chip = $(this).closest('[data-repas-id]');
+                const repasId = chip.data('repas-id');
+
+                if (repasId !== undefined) {
+                    selectedRepasIds = selectedRepasIds.filter(id => id !== repasId.toString());
+                    $(`input[name="repas"][data-repas-id="${repasId}"]`).remove();
+                    chip.remove();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

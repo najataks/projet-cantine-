@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cantine Scolaire - Menus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                    colors: {
+                        primary: '#8b5cf6',
+                        'primary-hover': '#7c3aed',
+                        accent: '#e9d5ff',
+                        success: '#10b981',
+                        'menu-purple': '#8b5cf6',
+                        'menu-purple-dark': '#7c3aed'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-accent min-h-screen text-gray-800 flex">
+
+    <!-- SIDEBAR -->
+    <aside class="hidden lg:flex lg:flex-col w-80 bg-white/90 backdrop-blur-lg border-r border-white/40 shadow-xl h-screen sticky top-0 overflow-y-auto">
+        <div class="p-6 border-b border-gray-100/70">
+            <div class="flex items-center space-x-4">
+                <div class="bg-primary/10 p-3 rounded-xl">
+                    <svg class="h-8 w-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3c1.918 0 3.52 1.35 3.91 3.151a4 4 0 0 1 2.09 7.723l0 7.126h-12v-7.126a4 4 0 1 1 2.092 -7.723a4 4 0 0 1 3.908 -3.151z" />
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-primary whitespace-nowrap">Cantine Scolaire</h2>
+            </div>
+        </div>
+
+        <nav class="flex-1 px-4 py-6 space-y-2">
+            <a href="{% url 'home' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                Accueil
+            </a>
+            <a href="{% url 'repas_list' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4z" />
+                </svg>
+                Repas
+            </a>
+            <a href="{% url 'menus' %}" class="flex items-center px-4 py-3 bg-primary/10 text-primary rounded-xl transition font-medium">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2" />
+                </svg>
+                Menus
+            </a>
+            <a href="{% url 'liste_eleves' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                Élèves
+            </a>
+            <a href="{% url 'liste_commandes' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                Commandes
+            </a>
+            <a href="{% url 'top_plats' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+                Top Plats (CA)
+            </a>
+            <a href="{% url 'finance_dashboard' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2z" />
+                </svg>
+                Finance
+            </a>
+            <a href="{% url 'historique_actions' %}" class="flex items-center px-4 py-3 text-gray-600 hover:bg-primary/10 rounded-xl transition">
+                <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Historique
+            </a>
+        </nav>
+
+        <div class="p-6 border-t border-gray-100/70 mt-auto space-y-3">
+            <a href="{% url 'admin:index' %}" class="w-full inline-flex items-center justify-center bg-primary text-white px-8 py-3 rounded-xl font-semibold hover:bg-primary-hover transition shadow-lg">
+                Administration
+            </a>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="w-full flex items-center justify-center gap-3 bg-red-50 hover:bg-red-100 text-red-700 px-4 py-3 rounded-xl transition font-medium">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    Déconnexion
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT (navbar removed, rest unchanged) -->
+    <main class="flex-1 flex flex-col overflow-y-auto">
+        <div class="ml-0 lg:ml-70 transition-all duration-300 flex-1">
+
+            <!-- Page -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+
+              <!-- Header (MENUS version) -->
+              <div class="relative overflow-hidden rounded-3xl border border-white/60 bg-white/55 backdrop-blur-xl shadow-2xl">
+                <!-- subtle decorative blobs -->
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-primary/15 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-success/12 rounded-full blur-3xl"></div>
+
+                <div class="relative p-10 md:p-12">
+                  <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+                    <div class="max-w-3xl">
+                      <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/70 border border-gray-200 shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                        <span class="text-sm font-semibold text-gray-700">Gestion • Menus</span>
+                      </div>
+
+                      <h2 class="mt-4 text-4xl md:text-5xl font-extrabold">
+                        <span class="bg-gradient-to-r from-primary to-success bg-clip-text text-transparent">
+                          Liste des Menus
+                        </span>
+                      </h2>
+
+                      <p class="mt-3 text-lg text-gray-600">
+                        Consultez, recherchez et gérez les menus planifiés pour la cantine.
+                      </p>
+
+                      <!-- Quick stat (Menus) -->
+                      <div class="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <div class="bg-white/70 border border-gray-200 rounded-2xl px-5 py-4 shadow-sm">
+                          <p class="text-xs font-bold text-gray-500 uppercase tracking-wide">Menus</p>
+                          <p class="mt-1 text-2xl font-extrabold text-gray-900">{{ menus|length }}</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- CTA (Menus) -->
+                    <div class="flex flex-col sm:flex-row gap-3 lg:justify-end">
+                      <a href="{% url 'menu_create' %}"
+                         class="inline-flex items-center justify-center whitespace-nowrap min-w-max
+                                bg-gradient-to-r from-success to-green-700 text-white px-8 py-4 rounded-2xl font-semibold text-lg
+                                hover:from-green-600 hover:to-green-800 transition-all duration-300 shadow-2xl hover:shadow-3xl hover:-translate-y-0.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                        Ajouter un menu
+                      </a>
+
+                      <a href="#menusGrid"
+                         class="inline-flex items-center justify-center whitespace-nowrap min-w-max
+                                bg-white/70 border border-gray-200 text-gray-800 px-8 py-4 rounded-2xl font-semibold text-lg
+                                hover:bg-white transition shadow-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mr-3 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        Voir la liste
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- Search -->
+                  <div class="mt-10">
+                    <div class="flex justify-center">
+                      <div class="relative w-full max-w-4xl">
+                        <input type="text" id="searchInput" placeholder="Rechercher par date, type ou repas..."
+                               class="w-full px-8 py-5 pl-16 text-lg border-2 border-gray-200 rounded-2xl bg-white/70 backdrop-blur-sm focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-300 shadow-lg">
+                        <svg class="absolute left-6 top-1/2 transform -translate-y-1/2 w-7 h-7 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Menu Cards -->
+              {% if menus %}
+               
+                  <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="menusGrid">
+                      {% for menu in menus %}
+                          <div class="group relative bg-white/80 backdrop-blur-2xl rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden menu-card border border-white/50">
+
+                              <div class="relative h-32 bg-gradient-to-br from-primary/90 via-primary to-primary-hover/90 overflow-hidden">
+                                  <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                                  <div class="absolute top-4 right-4 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full text-white text-sm font-semibold uppercase tracking-wider shadow-lg">
+                                      {{ menu.type_menu }}
+                                  </div>
+                                  <div class="absolute bottom-6 left-6 text-white">
+                                      <p class="text-sm opacity-90">Date du menu</p>
+                                      <h3 class="text-3xl font-extrabold tracking-tight">{{ menu.date_menu|date:"d" }}</h3>
+                                      <p class="text-xl font-semibold">{{ menu.date_menu|date:"F Y" }}</p>
+                                  </div>
+
+                                  <svg class="absolute bottom-0 right-0 w-32 h-32 text-white/10" viewBox="0 0 100 100" fill="currentColor">
+                                      <path d="M100 50 Q80 20, 50 30 T0 50 Q20 80, 50 70 T100 50 Z" />
+                                  </svg>
+                              </div>
+
+                              <div class="p-7">
+                                  <h4 class="text-lg font-bold text-gray-800 mb-5 flex items-center">
+                                      <span class="w-2 h-8 bg-primary rounded-full mr-3"></span>
+                                      Repas inclus
+                                  </h4>
+                                  <ul class="space-y-4">
+                                      {% for repas in menu.repas.all %}
+                                          <li class="flex justify-between items-center py-3 px-5 bg-gray-50/70 rounded-2xl hover:bg-white hover:shadow-md transition-all duration-300 border border-gray-100/50">
+                                              <div>
+                                                  <span class="font-semibold text-gray-800">{{ repas.nutrition.nom_repas }}</span>
+                                              </div>
+                                              <span class="text-success font-bold text-xl">{{ repas.prix }} dhs</span>
+                                          </li>
+                                      {% empty %}
+                                          <li class="text-center py-8 text-gray-500 italic">Aucun repas ajouté pour ce menu</li>
+                                      {% endfor %}
+                                  </ul>
+
+                                  <!-- Total price -->
+                                  <div class="mt-8 pt-6 border-t-2 border-dashed border-primary/20 bg-gradient-to-r from-primary/5 to-transparent rounded-2xl -mx-7 px-7">
+                                      <div class="flex justify-between items-end">
+                                          <div>
+                                              <p class="text-sm text-gray-600">Prix total du menu</p>
+                                              <p class="text-lg font-bold text-gray-800">Pour un élève</p>
+                                          </div>
+                                          <span class="text-4xl font-extrabold text-primary">{{ menu.total_price }} dhs</span>
+                                      </div>
+                                  </div>
+                              </div>
+
+                              <div class="px-7 pb-7 flex gap-4">
+                                  <a href="{% url 'edit_menu' menu.id %}" class="flex-1 bg-primary/10 hover:bg-primary/20 text-primary font-semibold py-3.5 rounded-2xl transition-all duration-300 flex items-center justify-center gap-2 shadow-md hover:shadow-lg">
+                                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                      </svg>
+                                      Modifier
+                                  </a>
+                                  <a href="{% url 'delete_menu' menu.id %}" class="flex-1 bg-red-50/70 hover:bg-red-100 text-red-600 font-semibold py-3.5 rounded-2xl transition-all duration-300 flex items-center justify-center gap-2 shadow-md hover:shadow-lg" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce menu ?')">
+                                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                      </svg>
+                                      Supprimer
+                                  </a>
+                              </div>
+                          </div>
+                      {% endfor %}
+                  </div>
+              {% else %}
+                  
+                  <div class="mt-10 text-center py-20">
+                      <div class="bg-white/70 backdrop-blur-xl rounded-3xl p-16 max-w-2xl mx-auto shadow-2xl border border-white/50">
+                          <svg class="w-24 h-24 text-gray-400 mx-auto mb-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                          </svg>
+                          <h3 class="text-3xl font-bold text-gray-700 mb-4">Aucun menu pour le moment</h3>
+                          <p class="text-xl text-gray-600 mb-10">Commencez par créer votre premier menu quotidien.</p>
+                          <a href="{% url 'menu_create' %}" class="bg-gradient-to-r from-success to-green-700 text-white px-10 py-5 rounded-2xl font-bold text-lg hover:from-green-600 hover:to-green-800 transition-all duration-300 shadow-2xl hover:shadow-3xl hover:-translate-y-1 inline-flex items-center">
+                              <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                              </svg>
+                              Créer le premier menu
+                          </a>
+                      </div>
+                  </div>
+              {% endif %}
+            </section>
+
+        </div>
+
+        <!-- Footer (same improved one) -->
+        <footer class="bg-gray-900/60 backdrop-blur-md text-gray-300 py-12 border-t border-white/10 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <p class="text-lg font-semibold">© 2025 Cantine Scolaire - Tous droits réservés</p>
+                <p class="mt-3 text-gray-400">Système de gestion moderne et sécurisé</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Search Script -->
+    <script>
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const filter = this.value.toLowerCase();
+            const cards = document.querySelectorAll('.menu-card');
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(filter) ? '' : 'none';
+            });
+        });
+    </script>
+
+</body>
+</html>
